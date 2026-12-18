@@ -31,7 +31,7 @@ export default function ProtocolModal({
   return (
     <AnimatePresence>
       {protocol && (
-        <motion.div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 backdrop-blur-sm p-6"
+        <motion.div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#141B2D]/70 p-6 backdrop-blur-sm"
           initial={{opacity: 0,}}
           animate={{opacity: 1,}}
           exit={{opacity: 0,}}
@@ -44,19 +44,19 @@ export default function ProtocolModal({
             transition={{ duration: 0.35,}}
             onClick={(e)=>e.stopPropagation()}
 
-            className="relative h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl bg-white shadow-2xl">
+            className="relative h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl bg-[#F4F1EA] shadow-2xl">
 
 {/* Close Button */}
 
     <button onClick={onClose}
-        className="absolute right-6 top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl hover:bg-gray-200">
+        className="absolute right-6 top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#141B2D]/10 text-xl text-[#141B2D] transition-colors hover:bg-[#FF5A4E]/20">
               ✕
     </button>
 
 {/* Header */}
 
     <div className="px-10 pt-12">
-        <h2 className="text-center text-3xl font-extrabold tracking-tight text-[#58A6FF]">
+        <h2 className="text-center text-3xl font-extrabold tracking-tight text-[#141B2D]">
                 {protocol.title}
         </h2>
     </div>
@@ -70,7 +70,7 @@ export default function ProtocolModal({
     <Accordion title="Programme Duration"
         defaultOpen>
 
-    <span className="inline-flex rounded-full border border-gray-200 bg-gray-50 px-5 py-2 text-sm font-medium text-gray-700">
+    <span className="inline-flex rounded-full border border-[#141B2D]/10 bg-white/70 px-5 py-2 text-sm font-medium text-[#141B2D]/80">
         {protocol.duration}
     </span>
     </Accordion>
@@ -81,7 +81,7 @@ export default function ProtocolModal({
     <div className="flex flex-wrap gap-3">
         {protocol.clinicalTarget.map((item)=>(
     <span key={item}
-        className="rounded-full border border-gray-200 bg-gray-50 px-5 py-2 text-sm font-medium text-gray-700">
+        className="rounded-full border border-[#141B2D]/10 bg-white/70 px-5 py-2 text-sm font-medium text-[#141B2D]/80">
             {item}
     </span>
         ))}
@@ -105,9 +105,9 @@ export default function ProtocolModal({
     
     <div key={step} 
 
-        className="rounded-xl border border-gray-200 bg-gray-50 px-5 py-3 text-sm text-gray-700">
+        className="rounded-xl border border-[#141B2D]/10 bg-white/70 px-5 py-3 text-sm text-[#141B2D]/80">
 
-        <span className="text-gray-700">
+        <span className="text-[#FF5A4E]">
             {index + 1}.
         </span>
             {" "}
@@ -173,7 +173,7 @@ const [open,setOpen] = useState(defaultOpen);
 
   return (
 
-    <div className="overflow-hidden rounded-2xl border border-blue-200 bg-linear-to-b from-blue-50/60 to-white shadow-[0_1px_2px_rgba(0,0,0,0.03),0_18px_36px_-24px_rgba(37,99,235,0.25)]">
+    <div className="overflow-hidden rounded-2xl border border-[#141B2D]/10 bg-linear-to-b from-white to-[#F4F1EA] shadow-[0_1px_2px_rgba(20,27,45,0.03),0_18px_36px_-24px_rgba(20,27,45,0.16)]">
     <button
 
         onClick={()=>setOpen(!open)}
@@ -181,13 +181,13 @@ const [open,setOpen] = useState(defaultOpen);
         className="flex w-full items-center justify-between px-8 py-6 text-left">
 
     <h3
-        className="text-sm font-sm uppercase tracking-wider text-primary"
+        className="text-sm font-semibold uppercase tracking-wider text-[#141B2D]"
     >
         {title}
     </h3>
 
     <span
-        className="text-lg text-primary"
+        className="text-lg text-[#FF5A4E]"
     >
         {open ? "▼" : "▶"}
     </span>
@@ -206,7 +206,7 @@ const [open,setOpen] = useState(defaultOpen);
 
             className="overflow-hidden">
 
-        <div className="border-t border-blue-100 px-8 py-6 leading-7 text-gray-600">
+        <div className="border-t border-[#141B2D]/10 px-8 py-6 leading-7 text-[#141B2D]/75">
             {children}
         </div>
 
@@ -236,7 +236,7 @@ function TagList({
 
         <span key={item}
 
-          className="rounded-full border border-gray-200 bg-gray-50 px-5 py-2 text-sm font-medium text-gray-700"
+          className="rounded-full border border-[#141B2D]/10 bg-white/70 px-5 py-2 text-sm font-medium text-[#141B2D]/80"
         >
           {item}
 

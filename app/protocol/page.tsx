@@ -1,6 +1,7 @@
 import Navbar from "../navbar";
 import Footer from "../footer";
 import SihatProtocols from "../components/SihatProtocols";
+import ClosedLoopMethodology from "../components/ClosedLoopMethodology";
 
 export default function ProtocolPage() {
   return (
@@ -10,6 +11,7 @@ export default function ProtocolPage() {
       </div>
 
       <SihatProtocols />
+      <ClosedLoopMethodology />
 
       <div className="relative z-10">
         <Footer />

@@ -335,14 +335,14 @@ const [selectedProtocol, setSelectedProtocol] =
   useState<(typeof stats)[number] | null>(null);
 
 return (
-  <section className="w-full bg-primary-foreground py-24">
+  <section className="w-full bg-[#F4F1EA] py-24">
 
   <div className="mx-auto max-w-7xl px-6 text-center">
-    <h2 className="mb-8 text-3xl font-semibold tracking-tight text-foreground lg:text-5xl">
+    <h2 className="mb-8 text-3xl font-semibold tracking-tight text-[#141B2D] lg:text-5xl">
       Six Clinical Protocols. One Closed-Loop.
     </h2>
 
-    <p className="mx-auto mb-14 max-w-3xl text-lg leading-relaxed text-foreground/70">
+    <p className="mx-auto mb-14 max-w-3xl text-lg leading-relaxed text-[#141B2D]/75">
       Each protocol is a structured, time-bound clinical care journey activated automatically when Sihat AI triage identifies a worker at risk.
     </p>
 
@@ -355,8 +355,7 @@ return (
         viewport={{once: true,}}
         transition={{delay: index * 0.1, duration: 0.5,}}
           
-        className="group flex flex-col rounded-2xl border border-[#2563EB]/20 bg-linear-to-b from-[#2563EB]/10 to-white p-8 transition-all duration-300 
-                    hover:-translate-y-2 hover:scale-[1.02] hover:border-[#2563EB] shadow-[0_1px_2px_rgba(0,0,0,0.03),0_18px_36px_-24px_rgba(37,99,235,0.20)] hover:shadow-[0_10px_30px_-12px_rgba(37,99,235,0.35)]"
+        className="group flex flex-col rounded-2xl border border-[#141B2D]/10 bg-linear-to-b from-white to-[#F4F1EA] p-8 shadow-[0_1px_2px_rgba(20,27,45,0.03),0_18px_36px_-24px_rgba(20,27,45,0.18)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-[#FF5A4E]/60 hover:shadow-[0_10px_30px_-12px_rgba(255,90,78,0.28)]"
         >
             
 {/* Image */}
@@ -371,7 +370,7 @@ return (
 {/* Title */}
   <div className="mt-8 text-center">
     <h3
-      className="text-sm font-semibold uppercase tracking-[0.18em] text-primary transition-colors duration-300 group-hover:text-[#2563EB]"
+      className="text-sm font-semibold uppercase tracking-[0.18em] text-[#FF5A4E] transition-colors duration-300 group-hover:text-[#141B2D]"
     >
       {item.value}
     </h3>
@@ -379,17 +378,17 @@ return (
 
 {/* Description */}
   <p
-    className="mt-4 text-center text-base leading-7 text-gray-700"
+    className="mt-4 text-center text-base leading-7 text-[#141B2D]/75"
   >
     {item.description}
   </p>
 
 {/* Divider + Button */}
-  <div className="mt-8 border-t border-blue-100 pt-6">
+  <div className="mt-8 border-t border-[#141B2D]/10 pt-6">
     <button
       onClick={() => setSelectedProtocol(item)}
-      className="ml-auto flex items-center gap-2 rounded-full border border-foreground bg-transparent px-5 py-2
-                text-sm font-semibold text-foreground transition-all duration-300 hover:border-[#2563EB] hover:text-[#2563EB]"
+      className="ml-auto flex items-center gap-2 rounded-full border border-[#141B2D]/20 bg-transparent px-5 py-2
+                text-sm font-semibold text-[#141B2D] transition-all duration-300 hover:border-[#FF5A4E] hover:text-[#FF5A4E]"
       >
       Read More
 

@@ -24,16 +24,16 @@ export function VHealthProgrammeTabs({ activeMode, onSelect }: VHealthProgrammeT
             role="tab"
             aria-selected={selected}
             onClick={() => onSelect(programme.id)}
-            className={`flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff] ${
+            className={`flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A4E] ${
               isLast ? "col-span-2 lg:col-span-1" : ""
             } ${
               selected
-                ? "border-2 border-[#2f81f7]/70 bg-[#0d2038] text-white"
-                : "border border-white/10 bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white"
+                ? "border-2 border-[#FF5A4E] bg-[#FF5A4E] text-[#141B2D]"
+                : "border border-[#F4F1EA]/10 bg-[#F4F1EA]/[0.025] text-[#F4F1EA]/65 hover:border-[#FF5A4E]/40 hover:text-[#F4F1EA]"
             }`}
           >
             <programme.icon
-              className={`h-4 w-4 shrink-0 ${selected ? "text-[#58a6ff]" : "text-slate-500"}`}
+              className={`h-4 w-4 shrink-0 ${selected ? "text-[#141B2D]" : "text-[#F4F1EA]/50"}`}
               aria-hidden="true"
             />
             <span className="truncate lg:hidden">{programme.shortTitle ?? programme.title}</span>

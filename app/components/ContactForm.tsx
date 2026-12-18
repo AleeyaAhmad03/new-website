@@ -67,10 +67,10 @@ export function ContactForm() {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, ease: easeOut }}
-      className="relative rounded-3xl border border-sky-400/20 bg-white/[0.04] p-5 shadow-2xl backdrop-blur-2xl sm:rounded-4xl sm:p-10"
+      className="relative rounded-3xl border border-[#F4F1EA]/15 bg-[#F4F1EA]/[0.035] p-5 shadow-2xl backdrop-blur-2xl sm:rounded-4xl sm:p-10"
     >
       {/* Glow border accent */}
-      <div className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-br from-sky-500/15 via-transparent to-indigo-500/15" />
+      <div className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-br from-[#FF5A4E]/15 via-transparent to-[#F4F1EA]/[0.06]" />
 
       <div className="relative">
         {status === 'success' ? (
@@ -78,12 +78,12 @@ export function ContactForm() {
             <motion.span
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-sky-500/15 text-sky-300 ring-1 ring-sky-400/30 sm:h-16 sm:w-16"
+              className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FF5A4E]/10 text-[#FF5A4E] ring-1 ring-[#FF5A4E]/30 sm:h-16 sm:w-16"
             >
               <CheckCircle2 className="h-7 w-7 sm:h-8 sm:w-8" />
             </motion.span>
-            <h3 className="mt-4 font-display text-lg font-bold text-white sm:text-xl">Message sent!</h3>
-            <p className="mt-2 text-sm text-slate-400">
+            <h3 className="mt-4 font-display text-lg font-bold text-[#F4F1EA] sm:text-xl">Message sent!</h3>
+            <p className="mt-2 text-sm text-[#F4F1EA]/70">
               We&apos;ll get back to you within 24 hours.
               {requestDemo && ' Our team will also reach out to schedule your demo.'}
             </p>
@@ -110,18 +110,18 @@ export function ContactForm() {
             ))}
 
             {status === 'error' && (
-              <div className="flex items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+              <div className="flex items-center gap-2 rounded-xl border border-[#FF5A4E]/40 bg-[#FF5A4E]/10 px-4 py-3 text-sm text-[#F4F1EA]">
                 <AlertCircle className="h-4 w-4 flex-shrink-0" />
                 {errorMsg}
               </div>
             )}
 
-            <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-sky-400/15 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition-colors hover:border-sky-400/30">
+            <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-[#F4F1EA]/10 bg-[#F4F1EA]/[0.025] px-4 py-3 text-sm text-[#F4F1EA]/80 transition-colors hover:border-[#FF5A4E]/40">
               <input
                 type="checkbox"
                 checked={requestDemo}
                 onChange={(e) => setRequestDemo(e.target.checked)}
-                className="h-4 w-4 flex-shrink-0 rounded border-sky-400/30 bg-white/5 text-sky-500 focus:ring-2 focus:ring-sky-400/40 focus:ring-offset-0"
+                className="h-4 w-4 flex-shrink-0 rounded border-[#FF5A4E]/40 bg-[#141B2D] accent-[#FF5A4E] focus:ring-2 focus:ring-[#FF5A4E]/40 focus:ring-offset-0"
               />
               I&apos;d also like to request a live demo
             </label>
@@ -131,7 +131,7 @@ export function ContactForm() {
               disabled={status === 'loading'}
               whileHover={{ scale: status === 'loading' ? 1 : 1.01 }}
               whileTap={{ scale: status === 'loading' ? 1 : 0.98 }}
-              className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(37,99,235,0.6)] transition-all hover:shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FF5A4E] px-6 py-3.5 text-sm font-semibold text-[#141B2D] shadow-[0_8px_30px_-8px_rgba(255,90,78,0.4)] transition-all hover:shadow-[0_12px_40px_-8px_rgba(255,90,78,0.6)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === 'loading' ? (
                 <>
@@ -162,13 +162,13 @@ function FieldInput({
   onChange: (v: string) => void;
 }) {
   const baseClass =
-    'peer w-full rounded-xl border border-sky-400/15 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder-slate-500 transition-all focus:border-sky-400/50 focus:bg-white/[0.05] focus:outline-none focus:ring-2 focus:ring-sky-400/20';
+    'peer w-full rounded-xl border border-[#F4F1EA]/15 bg-[#F4F1EA]/[0.025] px-4 py-3 text-sm text-[#F4F1EA] placeholder:text-[#F4F1EA]/40 transition-all focus:border-[#FF5A4E]/60 focus:bg-[#F4F1EA]/[0.05] focus:outline-none focus:ring-2 focus:ring-[#FF5A4E]/25';
 
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-300">
+      <label className="mb-1.5 block text-sm font-medium text-[#F4F1EA]/80">
         {field.label}
-        {field.required && <span className="ml-1 text-sky-400">*</span>}
+        {field.required && <span className="ml-1 text-[#FF5A4E]">*</span>}
       </label>
       {field.type === 'textarea' ? (
         <textarea

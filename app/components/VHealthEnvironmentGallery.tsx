@@ -61,7 +61,7 @@ export function VHealthEnvironmentGallery({
   return (
     <div className="relative w-full max-w-full min-w-0">
       <div className="mb-3 flex items-center justify-between lg:hidden">
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F4F1EA]/65">
           Explore environments
         </span>
         <div className="flex gap-2">
@@ -69,7 +69,7 @@ export function VHealthEnvironmentGallery({
             type="button"
             aria-label="Previous environment"
             onClick={goPrev}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#070b11]/90 text-slate-300 transition-colors hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F4F1EA]/10 bg-[#141B2D]/90 text-[#F4F1EA]/80 transition-colors hover:border-[#FF5A4E]/50 hover:text-[#FF5A4E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A4E]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -77,7 +77,7 @@ export function VHealthEnvironmentGallery({
             type="button"
             aria-label="Next environment"
             onClick={goNext}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#070b11]/90 text-slate-300 transition-colors hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F4F1EA]/10 bg-[#141B2D]/90 text-[#F4F1EA]/80 transition-colors hover:border-[#FF5A4E]/50 hover:text-[#FF5A4E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A4E]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -106,10 +106,10 @@ export function VHealthEnvironmentGallery({
               tabIndex={selected ? 0 : -1}
               onClick={() => selectAndScroll(index)}
               onKeyDown={handleKeyDown}
-              className={`relative shrink-0 min-w-0 snap-center overflow-hidden rounded-2xl border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff] flex-[0_0_clamp(104px,32vw,132px)] aspect-3/4 lg:flex-none lg:aspect-auto ${
+              className={`relative shrink-0 min-w-0 snap-center overflow-hidden rounded-2xl border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A4E] flex-[0_0_clamp(104px,32vw,132px)] aspect-3/4 lg:flex-none lg:aspect-auto ${
                 selected
-                  ? "border-[#2f81f7]/70 opacity-100 scale-[1.02] lg:h-50 lg:w-37.5 sm:lg:h-[220px] sm:lg:w-[165px]"
-                  : "border-white/10 opacity-50 hover:opacity-75 lg:h-40 lg:w-30 sm:lg:h-[176px] sm:lg:w-[132px]"
+                  ? "border-[#FF5A4E] opacity-100 scale-[1.02] lg:h-50 lg:w-37.5 sm:lg:h-[220px] sm:lg:w-[165px]"
+                  : "border-[#F4F1EA]/15 opacity-50 hover:border-[#FF5A4E]/50 hover:opacity-75 lg:h-40 lg:w-30 sm:lg:h-[176px] sm:lg:w-[132px]"
               }`}
             >
               <Image
@@ -119,7 +119,7 @@ export function VHealthEnvironmentGallery({
                 sizes="200px"
                 className="object-cover"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pb-2 pt-6 text-left text-xs font-medium text-white">
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141B2D]/90 to-transparent px-2 pb-2 pt-6 text-left text-xs font-medium text-[#F4F1EA]">
                 {environment.shortLabel}
               </span>
             </button>
@@ -131,7 +131,7 @@ export function VHealthEnvironmentGallery({
         type="button"
         aria-label="Previous environment"
         onClick={goPrev}
-        className="absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-white/10 bg-[#070b11]/90 p-2 text-slate-300 backdrop-blur-md transition-colors hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff] lg:block"
+        className="absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-[#F4F1EA]/10 bg-[#141B2D]/90 p-2 text-[#F4F1EA]/80 backdrop-blur-md transition-colors hover:border-[#FF5A4E]/50 hover:text-[#FF5A4E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A4E] lg:block"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -139,7 +139,7 @@ export function VHealthEnvironmentGallery({
         type="button"
         aria-label="Next environment"
         onClick={goNext}
-        className="absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-white/10 bg-[#070b11]/90 p-2 text-slate-300 backdrop-blur-md transition-colors hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58a6ff] lg:block"
+        className="absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-[#F4F1EA]/10 bg-[#141B2D]/90 p-2 text-[#F4F1EA]/80 backdrop-blur-md transition-colors hover:border-[#FF5A4E]/50 hover:text-[#FF5A4E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A4E] lg:block"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

@@ -15,14 +15,14 @@ type ContactInfo = {
 function ContactInfoCard({ info, index }: { info: ContactInfo; index: number }) {
   const { Icon, label, value, href } = info;
   const cardContent = (
-    <div className="rounded-2xl border border-slate-800/70 bg-white/5 p-4 text-slate-200 transition hover:border-sky-400/40 hover:bg-white/10 sm:rounded-3xl sm:p-5">
+    <div className="rounded-2xl border border-[#F4F1EA]/10 bg-[#F4F1EA]/[0.035] p-4 text-[#F4F1EA]/85 transition hover:border-[#FF5A4E]/50 hover:bg-[#F4F1EA]/[0.07] sm:rounded-3xl sm:p-5">
       <div className="flex items-center gap-3 sm:gap-4">
-        <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-sky-400/10 text-sky-300 sm:h-11 sm:w-11 sm:rounded-2xl">
+        <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#FF5A4E]/10 text-[#FF5A4E] sm:h-11 sm:w-11 sm:rounded-2xl">
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-100">{label}</p>
-          <p className="mt-1 break-words text-sm text-slate-400">{value}</p>
+          <p className="text-sm font-semibold text-[#F4F1EA]">{label}</p>
+          <p className="mt-1 break-words text-sm text-[#F4F1EA]/65">{value}</p>
         </div>
       </div>
     </div>
@@ -58,9 +58,9 @@ export function ContactSection() {
     <section
       id="contact"
       data-navbar-theme="dark"
-      className="relative overflow-hidden bg-[#020617] py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden bg-[#141B2D] py-16 sm:py-24 lg:py-32"
     >
-      {/* Seamless continuation of the Medical Blue + Black theme */}
+      {/* Brand-colour ambient background */}
       <div className="absolute inset-0 overflow-hidden">
         <div
           className="bg-grid-dark absolute inset-0 opacity-[0.12]"
@@ -71,17 +71,17 @@ export function ContactSection() {
         />
 
         <motion.div
-          className="absolute -right-40 top-0 h-[320px] w-[320px] rounded-full bg-[#2563EB] opacity-18 blur-[120px] sm:h-[420px] sm:w-[420px] sm:blur-[140px] lg:h-[520px] lg:w-[520px] lg:blur-[160px]"
+          className="absolute -right-40 top-0 h-[320px] w-[320px] rounded-full bg-[#FF5A4E] opacity-10 blur-[120px] sm:h-[420px] sm:w-[420px] sm:blur-[140px] lg:h-[520px] lg:w-[520px] lg:blur-[160px]"
           animate={{ y: [0, 40, 0], x: [0, -30, 0] }}
           transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute -left-40 bottom-0 h-[300px] w-[300px] rounded-full bg-[#06142B] opacity-55 blur-[120px] sm:h-[400px] sm:w-[400px] sm:blur-[140px] lg:h-[480px] lg:w-[480px] lg:blur-[160px]"
+          className="absolute -left-40 bottom-0 h-[300px] w-[300px] rounded-full bg-[#F4F1EA] opacity-[0.06] blur-[120px] sm:h-[400px] sm:w-[400px] sm:blur-[140px] lg:h-[480px] lg:w-[480px] lg:blur-[160px]"
           animate={{ y: [0, -30, 0], x: [0, 30, 0] }}
           transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute left-1/3 top-1/2 h-[180px] w-[180px] rounded-full bg-sky-500 opacity-10 blur-[80px] sm:h-[240px] sm:w-[240px] sm:blur-[100px] lg:h-[300px] lg:w-[300px] lg:blur-[120px]"
+          className="absolute left-1/3 top-1/2 h-[180px] w-[180px] rounded-full bg-[#FF5A4E] opacity-[0.06] blur-[80px] sm:h-[240px] sm:w-[240px] sm:blur-[100px] lg:h-[300px] lg:w-[300px] lg:blur-[120px]"
           animate={{ scale: [1, 1.3, 1] }}
           transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
         />
@@ -89,7 +89,7 @@ export function ContactSection() {
         {PARTICLES.map((p, i) => (
           <motion.span
             key={i}
-            className="absolute rounded-full bg-sky-400"
+            className="absolute rounded-full bg-[#FF5A4E]"
             style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.size, height: p.size }}
             animate={{ y: [0, -24, 0], opacity: [0, 0.5, 0] }}
             transition={{
@@ -111,13 +111,13 @@ export function ContactSection() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, ease: easeOut }}
           >
-            <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#F4F1EA] sm:text-4xl lg:text-5xl">
               Ready to Transform{' '}
-              <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#FF5A4E] to-[#F4F1EA] bg-clip-text text-transparent">
                 Preventive Healthcare?
               </span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-400 sm:mt-5 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[#F4F1EA]/70 sm:mt-5 sm:text-lg">
               Whether you&apos;re a healthcare provider, employer, university, government agency, or
               technology partner, we&apos;d love to explore how Sihat AI can help improve health outcomes
               through AI-powered preventive healthcare.
@@ -134,9 +134,9 @@ export function ContactSection() {
                 href="https://user.sihat-ai.com"
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 to-indigo-500/10 p-4 text-slate-200 transition hover:border-sky-400/50 hover:from-sky-500/15 hover:to-indigo-500/15 sm:rounded-3xl sm:p-5"
+                className="group flex items-center gap-4 rounded-2xl border border-[#FF5A4E]/25 bg-gradient-to-br from-[#FF5A4E]/10 to-[#F4F1EA]/[0.04] p-4 text-[#F4F1EA]/85 transition hover:border-[#FF5A4E]/50 hover:from-[#FF5A4E]/15 hover:to-[#F4F1EA]/[0.07] sm:rounded-3xl sm:p-5"
               >
-                <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 sm:h-16 sm:w-16">
+                <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-[#F4F1EA] p-1.5 sm:h-16 sm:w-16">
                   <Image
                     src="/qr-user-portal.svg"
                     alt="QR code to user.sihat-ai.com"
@@ -146,11 +146,11 @@ export function ContactSection() {
                   />
                 </span>
                 <div className="min-w-0">
-                  <p className="flex items-center gap-1 text-sm font-semibold text-slate-100">
+                  <p className="flex items-center gap-1 text-sm font-semibold text-[#F4F1EA]">
                     Start your healthier journey here
-                    <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0 text-sky-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0 text-[#FF5A4E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </p>
-                  <p className="mt-1 text-sm text-sky-300">Scan or visit user.sihat-ai.com</p>
+                  <p className="mt-1 text-sm text-[#FF5A4E]">Scan or visit user.sihat-ai.com</p>
                 </div>
               </a>
             </div>

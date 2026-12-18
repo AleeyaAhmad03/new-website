@@ -1,6 +1,6 @@
-import { Marquee } from './marquee';
-import { PartnerLogoCard } from './PartnerLogoCard';
-import { PARTNERS_ROW_A} from './data';
+import { Marquee } from '@/app/marquee';
+import { PartnerLogoCard } from "@/app/components/PartnerLogoCard";
+import { PARTNERS_ROW_A} from '@/app/components/PartnersData';
 /** import { PARTNERS_ROW_A, PARTNERS_ROW_B } from './data'; */
 
 const FADE_MASK =

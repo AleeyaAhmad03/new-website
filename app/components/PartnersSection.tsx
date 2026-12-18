@@ -1,13 +1,15 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
-import { PartnerMarquee } from './PartnerMarquee';
+import { PartnerMarquee } from '../../app/components/PartnerMarquee';
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
 export function PartnersSection() {
   return (
     <section
-      id="partners-showcase"
+      id="partners"
       data-navbar-theme="dark"
       className="relative overflow-hidden bg-[#020617] py-16 sm:py-24 lg:py-32"
     >
@@ -62,10 +64,6 @@ export function PartnersSection() {
           transition={{ duration: 0.6, ease: easeOut }}
           className="mx-auto max-w-3xl text-center"
         >
-          {/* <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-sky-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            Trusted Network
-          </span> */}
           <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:mt-6 sm:text-4xl lg:text-5xl">
             Our <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">Partners</span>
           </h2>

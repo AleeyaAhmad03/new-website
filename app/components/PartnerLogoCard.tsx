@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import type { Partner, PartnerCategory } from './data';
+import type { Partner, PartnerCategory } from '@/app/components/PartnersData';
 
 const CATEGORY_COLOR: Record<PartnerCategory, string> = {
   Government: 'hover:border-sky-400/70',

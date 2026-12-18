@@ -18,6 +18,11 @@ export default function Navbar() {
     );
   };
 
+  const closeMenus = () => {
+    setActiveDropdown(null);
+    setMobileOpen(false);
+  };
+
   return (
     <>
       {/* Navigation Bar */}
@@ -28,7 +33,7 @@ export default function Navbar() {
           <Link
             href="/"
             className="flex items-center"
-            onClick={() => setActiveDropdown(null)}
+            onClick={closeMenus}
           >
             <Image
               src="/SihatAILogo.png"
@@ -48,8 +53,8 @@ export default function Navbar() {
               onClick={() => toggleDropdown("overview")}
               className={`flex items-center gap-2 text-[16px] font-medium transition-colors ${
                 activeDropdown === "overview"
-                  ? "text-[#071b9e]"
-                  : "text-[#07156f] hover:text-[#071b9e]"
+                  ? "text-[#FF5A4E]"
+                  : "text-[#141B2D] hover:text-[#FF5A4E]"
               }`}
             >
               Overview
@@ -74,8 +79,8 @@ export default function Navbar() {
               onClick={() => toggleDropdown("solutions")}
               className={`flex items-center gap-2 text-[16px] font-medium transition-colors ${
                 activeDropdown === "solutions"
-                  ? "text-[#071b9e]"
-                  : "text-[#07156f] hover:text-[#071b9e]"
+                  ? "text-[#FF5A4E]"
+                  : "text-[#141B2D] hover:text-[#FF5A4E]"
               }`}
             >
               Solutions
@@ -100,8 +105,8 @@ export default function Navbar() {
               onClick={() => toggleDropdown("about")}
               className={`flex items-center gap-2 text-[16px] font-medium transition-colors ${
                 activeDropdown === "about"
-                  ? "text-[#071b9e]"
-                  : "text-[#07156f] hover:text-[#071b9e]"
+                  ? "text-[#FF5A4E]"
+                  : "text-[#141B2D] hover:text-[#FF5A4E]"
               }`}
             >
               About Us
@@ -126,8 +131,8 @@ export default function Navbar() {
               onClick={() => toggleDropdown("resources")}
               className={`flex items-center gap-2 text-[16px] font-medium transition-colors ${
                 activeDropdown === "resources"
-                  ? "text-[#071b9e]"
-                  : "text-[#07156f] hover:text-[#071b9e]"
+                  ? "text-[#FF5A4E]"
+                  : "text-[#141B2D] hover:text-[#FF5A4E]"
               }`}
             >
               Resources
@@ -152,8 +157,8 @@ export default function Navbar() {
               onClick={() => toggleDropdown("contact")}
               className={`flex items-center gap-2 text-[16px] font-medium transition-colors ${
                 activeDropdown === "contact"
-                  ? "text-[#071b9e]"
-                  : "text-[#07156f] hover:text-[#071b9e]"
+                  ? "text-[#FF5A4E]"
+                  : "text-[#141B2D] hover:text-[#FF5A4E]"
               }`}
             >
               Contact
@@ -177,7 +182,8 @@ export default function Navbar() {
           {/* CTA */}
           <Link
             href="#contact"
-            className="hidden rounded-md bg-[#CC310E] px-7 py-3 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0924d5] lg:block"
+            className="hidden rounded-full border border-[#FF5A4E] bg-[#FF5A4E] px-7 py-3 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#141B2D] hover:bg-[#141B2D] lg:block"
+            onClick={closeMenus}
           >
             Get Started
           </Link>
@@ -185,7 +191,7 @@ export default function Navbar() {
           {/* Mobile Menu Button*/}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-[#07156f] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-[#141B2D] lg:hidden"
             aria-label="Toggle menu"
           >
             {mobileOpen ? (
@@ -204,7 +210,7 @@ export default function Navbar() {
               : "pointer-events-none opacity-0"
           } transition-opacity duration-200`}
         >
-          <div className="border-t border-[#edf0f7] bg-white shadow-[0_20px_50px_rgba(7,21,111,0.08)]">
+          <div className="border-t border-[#141B2D]/10 bg-[#F4F1EA] shadow-[0_20px_50px_rgba(20,27,45,0.12)]">
             <div className="mx-auto max-w-[1810px] px-8 py-10 lg:px-[60px]">
 
               {/* Overview Dropdown*/}
@@ -212,15 +218,15 @@ export default function Navbar() {
                 <div className="grid grid-cols-[1fr_2fr] gap-16">
 
                   <div>
-                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#071b9e]">
+                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#FF5A4E]">
                       Overview
                     </p>
 
-                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#06156f]">
+                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#141B2D]">
                       Intelligent healthcare, connected.
                     </h2>
 
-                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#64709b]">
+                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#141B2D]/70">
                       Discover Sihat AI and the protocols that
                       connect health data, AI and preventive care.
                     </p>
@@ -232,12 +238,14 @@ export default function Navbar() {
                       href="/#platform"
                       title="Overview"
                       description="Discover the Sihat AI platform and ecosystem."
+                      onClick={closeMenus}
                     />
 
                     <MegaMenuCard
                       href="#protocols"
                       title="Sihat Protocols"
                       description="Explore our closed-loop healthcare protocols."
+                      onClick={closeMenus}
                     />
 
                   </div>
@@ -249,15 +257,15 @@ export default function Navbar() {
                 <div className="grid grid-cols-[1fr_2fr] gap-16">
 
                   <div>
-                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#071b9e]">
+                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#FF5A4E]">
                       Solutions
                     </p>
 
-                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#06156f]">
+                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#141B2D]">
                       Smarter solutions for better health.
                     </h2>
 
-                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#64709b]">
+                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#141B2D]/70">
                       Explore the Sihat AI ecosystem and
                       innovative solutions for preventive
                       healthcare and mental wellness.
@@ -270,12 +278,14 @@ export default function Navbar() {
                       href="/sihat-ecosystem"
                       title="Sihat AI Ecosystem"
                       description="Discover the connected Sihat AI healthcare ecosystem."
+                      onClick={closeMenus}
                     />
 
                     <MegaMenuCard
-                      href="#vhealth"
+                      href="/vhealth"
                       title="VHealth"
                       description="Explore VR-powered mental wellness experiences."
+                      onClick={closeMenus}
                     />
 
                   </div>
@@ -287,15 +297,15 @@ export default function Navbar() {
                 <div className="grid grid-cols-[1fr_2fr] gap-16">
 
                   <div>
-                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#071b9e]">
+                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#FF5A4E]">
                       About Us
                     </p>
 
-                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#06156f]">
+                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#141B2D]">
                       Building a healthier future.
                     </h2>
 
-                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#64709b]">
+                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#141B2D]/70">
                       Learn more about Sihat Tech, our people,
                       partners and impact.
                     </p>
@@ -304,21 +314,24 @@ export default function Navbar() {
                   <div className="grid grid-cols-3 gap-5">
 
                     <MegaMenuCard
-                      href="#about"
-                      title="Our Company"
+                      href="/about"
+                      title="About Company"
                       description="Learn about Sihat Tech and our mission."
+                      onClick={closeMenus}
                     />
 
                     <MegaMenuCard
-                      href="#teams"
+                      href="/about#teams"
                       title="Our Teams"
                       description="Meet the people building Sihat AI."
+                      onClick={closeMenus}
                     />
 
                     <MegaMenuCard
                       href="#partners"
                       title="Partners & Impact"
                       description="Our collaborations and healthcare impact."
+                      onClick={closeMenus}
                     />
 
                   </div>
@@ -330,15 +343,15 @@ export default function Navbar() {
                 <div className="grid grid-cols-[1fr_2fr] gap-16">
 
                   <div>
-                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#071b9e]">
+                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#FF5A4E]">
                       Resources
                     </p>
 
-                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#06156f]">
+                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#141B2D]">
                       Explore Sihat AI.
                     </h2>
 
-                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#64709b]">
+                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#141B2D]/70">
                       News, insights and opportunities from
                       the Sihat AI ecosystem.
                     </p>
@@ -350,18 +363,21 @@ export default function Navbar() {
                       href="#news"
                       title="News"
                       description="The latest Sihat AI updates and milestones."
+                      onClick={closeMenus}
                     />
 
                     <MegaMenuCard
                       href="#blog"
                       title="Blog"
                       description="Insights, stories and healthcare innovation."
+                      onClick={closeMenus}
                     />
 
                     <MegaMenuCard
                       href="#careers"
                       title="Careers"
                       description="Join us in transforming healthcare."
+                      onClick={closeMenus}
                     />
 
                   </div>
@@ -373,15 +389,15 @@ export default function Navbar() {
                 <div className="grid grid-cols-[1fr_2fr] gap-16">
 
                   <div>
-                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#071b9e]">
+                    <p className="text-sm font-medium uppercase tracking-[0.15em] text-[#FF5A4E]">
                       Contact
                     </p>
 
-                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#06156f]">
+                    <h2 className="mt-3 max-w-[350px] text-3xl font-semibold tracking-tight text-[#141B2D]">
                       Let&apos;s connect.
                     </h2>
 
-                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#64709b]">
+                    <p className="mt-4 max-w-[390px] text-[15px] leading-7 text-[#141B2D]/70">
                       Have a question or want to learn more
                       about Sihat AI? Get in touch with our team.
                     </p>
@@ -393,6 +409,7 @@ export default function Navbar() {
                       href="#contact"
                       title="Contact Us"
                       description="Get in touch with the Sihat AI team."
+                      onClick={closeMenus}
                     />
 
                   </div>
@@ -405,14 +422,14 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="border-t border-[#edf0f7] bg-white px-8 py-8 lg:hidden">
+          <div className="border-t border-[#141B2D]/10 bg-[#F4F1EA] px-8 py-8 lg:hidden">
             <div className="flex flex-col gap-6">
 
               {/* Overview */}
               <div>
                 <button
                   onClick={() => toggleDropdown("overview")}
-                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#07156f]"
+                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#141B2D]"
                 >
                   Overview
 
@@ -423,11 +440,11 @@ export default function Navbar() {
 
                 {activeDropdown === "overview" && (
                   <div className="mt-4 flex flex-col gap-4 pl-4">
-                    <Link href="/#platform">
+                    <Link href="/#platform" onClick={closeMenus}>
                       Overview
                     </Link>
 
-                    <Link href="#protocols">
+                    <Link href="#protocols" onClick={closeMenus}>
                       Sihat Protocols
                     </Link>
                   </div>
@@ -438,7 +455,7 @@ export default function Navbar() {
               <div>
                 <button
                   onClick={() => toggleDropdown("solutions")}
-                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#07156f]"
+                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#141B2D]"
                 >
                   Solutions
 
@@ -449,15 +466,11 @@ export default function Navbar() {
 
                 {activeDropdown === "solutions" && (
                   <div className="mt-4 flex flex-col gap-4 pl-4">
-                    <Link href="#ecosystem">
+                    <Link href="/sihat-ecosystem" onClick={closeMenus}>
                       Sihat AI Ecosystem
                     </Link>
 
-                    <Link href="/sihat-ecosystem">
-                      Sihat Chat
-                    </Link>
-
-                    <Link href="#vhealth">
+                    <Link href="/vhealth" onClick={closeMenus}>
                       VHealth
                     </Link>
                   </div>
@@ -468,7 +481,7 @@ export default function Navbar() {
               <div>
                 <button
                   onClick={() => toggleDropdown("about")}
-                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#07156f]"
+                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#141B2D]"
                 >
                   About Us
 
@@ -479,15 +492,15 @@ export default function Navbar() {
 
                 {activeDropdown === "about" && (
                   <div className="mt-4 flex flex-col gap-4 pl-4">
-                    <Link href="#about">
-                      About Us
+                    <Link href="/about" onClick={closeMenus}>
+                      About Company
                     </Link>
 
-                    <Link href="#teams">
-                      Teams
+                    <Link href="/about#teams" onClick={closeMenus}>
+                      Our Teams
                     </Link>
 
-                    <Link href="#partners">
+                    <Link href="#partners" onClick={closeMenus}>
                       Partners & Impact
                     </Link>
                   </div>
@@ -498,7 +511,7 @@ export default function Navbar() {
               <div>
                 <button
                   onClick={() => toggleDropdown("resources")}
-                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#07156f]"
+                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#141B2D]"
                 >
                   Resources
 
@@ -509,15 +522,15 @@ export default function Navbar() {
 
                 {activeDropdown === "resources" && (
                   <div className="mt-4 flex flex-col gap-4 pl-4">
-                    <Link href="#news">
+                    <Link href="#news" onClick={closeMenus}>
                       News
                     </Link>
 
-                    <Link href="#blog">
+                    <Link href="#blog" onClick={closeMenus}>
                       Blog
                     </Link>
 
-                    <Link href="#careers">
+                    <Link href="#careers" onClick={closeMenus}>
                       Careers
                     </Link>
                   </div>
@@ -528,7 +541,7 @@ export default function Navbar() {
               <div>
                 <button
                   onClick={() => toggleDropdown("contact")}
-                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#07156f]"
+                  className="flex w-full items-center justify-between text-left text-[17px] font-medium text-[#141B2D]"
                 >
                   Contact
 
@@ -539,7 +552,7 @@ export default function Navbar() {
 
                 {activeDropdown === "contact" && (
                   <div className="mt-4 flex flex-col gap-4 pl-4">
-                    <Link href="#contact">
+                    <Link href="#contact" onClick={closeMenus}>
                       Contact Us
                     </Link>
                   </div>
@@ -549,7 +562,8 @@ export default function Navbar() {
               {/* CTA */}
               <Link
                 href="#contact"
-                className="mt-2 inline-flex w-fit rounded-full bg-[#071b9e] px-7 py-3 text-[15px] font-medium text-white"
+                className="mt-2 inline-flex w-fit rounded-full bg-[#FF5A4E] px-7 py-3 text-[15px] font-medium text-white"
+                onClick={closeMenus}
               >
                 Get Started
               </Link>
@@ -564,7 +578,7 @@ export default function Navbar() {
         <button
           aria-label="Close dropdown"
           onClick={() => setActiveDropdown(null)}
-          className="fixed inset-0 z-40 hidden bg-[#06156f]/5 lg:block"
+          className="fixed inset-0 z-40 hidden bg-[#141B2D]/10 lg:block"
         />
       )}
     </>
@@ -577,29 +591,32 @@ function MegaMenuCard({
   href,
   title,
   description,
+  onClick,
 }: {
   href: string;
   title: string;
   description: string;
+  onClick: () => void;
 }) {
   return (
     <Link
       href={href}
-      className="group rounded-2xl border border-[#e8ebf5] bg-[#fafbff] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#cdd4f4] hover:bg-white hover:shadow-[0_12px_30px_rgba(7,21,111,0.07)]"
+      className="group rounded-2xl border border-[#141B2D]/10 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#FF5A4E]/50 hover:shadow-[0_12px_30px_rgba(20,27,45,0.10)]"
+      onClick={onClick}
     >
       <div className="flex items-center justify-between">
 
-        <h3 className="text-[17px] font-semibold text-[#06156f]">
+        <h3 className="text-[17px] font-semibold text-[#141B2D]">
           {title}
         </h3>
 
-        <span className="text-[#071b9e] transition-transform duration-200 group-hover:translate-x-1">
+        <span className="text-[#FF5A4E] transition-transform duration-200 group-hover:translate-x-1">
           ↗
         </span>
 
       </div>
 
-      <p className="mt-3 text-[14px] leading-6 text-[#64709b]">
+      <p className="mt-3 text-[14px] leading-6 text-[#141B2D]/70">
         {description}
       </p>
     </Link>

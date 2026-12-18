@@ -1,6 +1,7 @@
 import Navbar from "../navbar";
 import Footer from "../footer";
 import { CorporateAbout } from "../components/CorporateAbout";
+import { PartnersSection } from "../components/PartnersSection";
 
 export default function AboutPage() {
   return (
@@ -10,6 +11,7 @@ export default function AboutPage() {
       </div>
 
       <CorporateAbout />
+      <PartnersSection />
 
       <div className="relative z-10">
         <Footer />

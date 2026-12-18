@@ -242,7 +242,7 @@ export default function Navbar() {
                     />
 
                     <MegaMenuCard
-                      href="#protocols"
+                      href="/protocol"
                       title="Sihat Protocols"
                       description="Explore our closed-loop healthcare protocols."
                       onClick={closeMenus}
@@ -328,7 +328,7 @@ export default function Navbar() {
                     />
 
                     <MegaMenuCard
-                      href="#partners"
+                      href="/about#partners"
                       title="Partners & Impact"
                       description="Our collaborations and healthcare impact."
                       onClick={closeMenus}
@@ -406,7 +406,7 @@ export default function Navbar() {
                   <div className="grid grid-cols-2 gap-5">
 
                     <MegaMenuCard
-                      href="#contact"
+                      href="/contact"
                       title="Contact Us"
                       description="Get in touch with the Sihat AI team."
                       onClick={closeMenus}
@@ -500,7 +500,7 @@ export default function Navbar() {
                       Our Teams
                     </Link>
 
-                    <Link href="#partners" onClick={closeMenus}>
+                    <Link href="/about#partners" onClick={closeMenus}>
                       Partners & Impact
                     </Link>
                   </div>

@@ -1,5 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
+import { io } from "next/cache";
+
+async function CopyrightYear() {
+  await io();
+  return <>{new Date().getFullYear()}</>;
+}
 
 export default function Footer() {
   return (
@@ -87,7 +94,7 @@ export default function Footer() {
                   Our Teams
                 </Link>
 
-                <Link href="#partners" className="text-sm leading-relaxed text-[#071b9e] transition-opacity duration-200 hover:opacity-60 sm:text-[16px]">
+                <Link href="/about#partners" className="text-sm leading-relaxed text-[#071b9e] transition-opacity duration-200 hover:opacity-60 sm:text-[16px]">
                   Partners &amp; Impact
                 </Link>
               </div>
@@ -140,7 +147,11 @@ export default function Footer() {
         {/* BOTTOM */}
         <div className="mt-10 border-t border-[#e5e7f0] pt-5 sm:mt-14 sm:pt-6">
           <p className="text-xs leading-relaxed text-[#07156f]/70 sm:text-[14px]">
-            © {new Date().getFullYear()} Sihat AI. All rights reserved.
+            ©{" "}
+            <Suspense fallback={<span className="inline-block w-[4ch]" />}>
+              <CopyrightYear />
+            </Suspense>{" "}
+            Sihat AI. All rights reserved.
           </p>
         </div>
       </div>

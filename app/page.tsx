@@ -2,7 +2,7 @@ import { Inter } from "next/font/google";
 import Navbar from "./navbar";
 import Footer from "./footer";
 import SihatAIEcosystem from "./pillar";
-import { Hero } from "./components/hero";
+import { Hero } from "./components/Hero";
 /**
  * Colour system (2 + 1 odd):
  *   Ink Navy       #141B2D  -> primary (text, dark surfaces)
